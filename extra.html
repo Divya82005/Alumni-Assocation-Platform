@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alumni Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e9f0f7;
+      display: flex;
+      min-height: 100vh;
+      color: #1a1a1a;
+    }
+    .sidebar {
+      width: 240px;
+      background: #0d295c;
+      padding: 30px 20px;
+      height: 100vh;
+      position: fixed;
+      color: white;
+    }
+    .sidebar h2 {
+      color: white;
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      color: white;
+      text-decoration: none;
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .sidebar a i { margin-right: 12px; }
+    .sidebar a:hover, .sidebar a.active { background: #1e3a70; }
+
+    .main {
+      margin-left: 240px;
+      padding: 40px;
+      width: 100%;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .img-card {
+      padding: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      margin-bottom: 30px;
+    }
+    .hero-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px;
+    }
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .card {
+      flex: 1;
+      min-width: 260px;
+      background: rgb(174, 219, 251);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    h1, h2, h3 {
+      color: #0d295c;
+      margin-bottom: 16px;
+    }
+    input, button, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #0d295c;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background-color: #1e3a70; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid black;
+    }
+    .highlight {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .highlight i {
+      font-size: 18px;
+      color: #ff9800;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+    }
+    .message-box {
+      padding: 12px;
+      background: #dff0d8;
+      color: #3c763d;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>🎓 Alumni Portal</h2>
+    <a href="#" class="active" data-page="home">🏠 Home</a>
+    <a href="#" data-page="login">🔐Login/Register</a>
+    <a href="#" data-page="directory">📒 Directory</a>
+    <a href="#" data-page="events">🎉 Events</a>
+    <a href="#" data-page="mentorship">🤝 Mentorship</a>
+    <a href="#" data-page="jobs">💼 Jobs</a>
+    <a href="#" data-page="donation">💰 Donation</a>
+    <a href="#" data-page="admin">🧑‍💼 Admin</a>
+  </div>
+
+  <div class="main">
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+      <h1>Welcome to the Alumni Portal</h1>
+      <div class="card img-card">
+        <img src="https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg" alt="Graduation Image" class="hero-img">
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Stats Overview</h3>
+          <p>Total Alumni: <strong>1250</strong></p>
+          <p>Events: <strong>15</strong></p>
+          <p>Active Mentors: <strong>34</strong></p>
+        </div>
+        <div class="card">
+          <h3>Recent News</h3>
+          <div class="highlight"><i class="fas fa-bullhorn"></i> Alumni Reunion 2025 Announced!</div>
+          <div class="highlight"><i class="fas fa-rocket"></i> New Mentorship Program Launched</div>
+          <div class="highlight"><i class="fas fa-award"></i> 10 Alumni Promoted to Leadership Roles</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN/REGISTER -->
+    <div id="login" class="page">
+      <h2>Login / Register</h2>
+      <div class="message-box" id="loginMsg"></div>
+      <div class="card">
+        <input type="text" id="loginName" placeholder="Enter your name">
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+        <input type="password" id="loginPass" placeholder="Enter your password">
+        <button onclick="loginUser()">Login</button>
+        <p style="margin-top:10px;">New here? <button onclick="document.getElementById('registerForm').style.display='block';">Register</button></p>
+      </div>
+      <div class="card" id="registerForm" style="display:none;">
+        <h3>Register</h3>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Batch (e.g., 2023)">
+        <button onclick="alert('Registered Successfully!')">Submit</button>
+      </div>
+    </div>
+
+    <!-- DIRECTORY -->
+    <div id="directory" class="page">
+      <h2>Alumni Directory</h2>
+      <div class="card">
+        <input onkeyup="filterDirectory(this.value)" placeholder="Search by name, batch or company">
+        <table id="alumniTable">
+          <tr><th>Name</th><th>Batch</th><th>Company</th><th>Location</th></tr>
+          <tr><td>Aarav Patel</td><td>2014</td><td>Infosys</td><td>Chennai</td></tr>
+          <tr><td>Nisha Reddy</td><td>2018</td><td>Google</td><td>Hyderabad</td></tr>
+          <tr><td>Karthik Iyer</td><td>2020</td><td>Amazon</td><td>Bangalore</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div id="events" class="page">
+      <h2>Upcoming Events</h2>
+      <div class="card">
+        <p>🎉 Alumni Meet 2025 – April 15 <button onclick="alert('RSVP confirmed!')">RSVP</button></p>
+        <p>🌐 Tech Talk – May 10 <button onclick="alert('RSVP confirmed!')">RSVP</button></p>
+      </div>
+    </div>
+
+    <!-- MENTORSHIP -->
+    <div id="mentorship" class="page">
+      <h2>Mentorship Requests</h2>
+      <div class="card">
+        <p><strong>Dr. Kavitha</strong> – AI Expert <button onclick="openForm('mentor')">Request</button></p>
+        <p><strong>Mr. Arun</strong> – Cloud Engineer <button onclick="openForm('mentor')">Request</button></p>
+      </div>
+    </div>
+
+    <!-- JOBS -->
+    <div id="jobs" class="page">
+      <h2>Jobs & Internships</h2>
+      <div class="card">
+        <p><strong>Software Intern @ TCS</strong> (Remote) <button onclick="openForm('job')">Apply</button></p>
+        <p><strong>Web Dev @ Zoho</strong> (Chennai) <button onclick="openForm('job')">Apply</button></p>
+      </div>
+    </div>
+
+    <!-- DONATION -->
+    <div id="donation" class="page">
+      <h2>Donate for a Cause</h2>
+      <div class="card">
+        <input type="number" id="donateAmount" placeholder="Enter amount ₹">
+        <button onclick="donate()">Donate</button>
+        <div class="message-box" id="donateMsg"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin" class="page">
+      <h2>Admin Dashboard</h2>
+      <div class="card">
+        <p>Total Users: 1342 | Donations: ₹<span id="donationTotal">245000</span></p>
+      </div>
+      <div class="card">
+        <h3>Pending Alumni</h3>
+        <ul id="pendingList">
+          <li>👤 Rina Mehta (2017) <button onclick="approveAlumni('Rina Mehta', '2017')">Approve</button></li>
+          <li>👤 Anil Kumar (2019) <button onclick="approveAlumni('Anil Kumar', '2019')">Approve</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MODAL FORM -->
+    <div class="modal" id="popupForm">
+      <div class="modal-content">
+        <h3 id="formTitle">Enter Your Details</h3>
+        <input type="text" id="popupName" placeholder="Your Name">
+        <input type="email" id="popupEmail" placeholder="Your Email">
+        <button onclick="submitForm()">Submit</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.sidebar a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const page = link.getAttribute('data-page');
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(page).classList.add('active');
+      });
+    });
+
+    function loginUser() {
+      const name = document.getElementById("loginName").value;
+      const email = document.getElementById("loginEmail").value;
+      const pass = document.getElementById("loginPass").value;
+      const msg = document.getElementById("loginMsg");
+      if (name && email && pass) {
+        msg.innerText = ✅ Welcome, ${name}! You are logged in.;
+        msg.style.display = "block";
+      } else {
+        alert("Please fill in all login fields.");
+      }
+    }
+
+    function filterDirectory(term) {
+      const rows = document.querySelectorAll("#alumniTable tr");
+      const search = term.toLowerCase();
+      rows.forEach((row, index) => {
+        if (index === 0) return;
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(search) ? '' : 'none';
+      });
+    }
+
+    let donationTotal = 245000;
+    function donate() {
+      const amount = document.getElementById("donateAmount").value;
+      const msg = document.getElementById("donateMsg");
+      if (amount && !isNaN(amount)) {
+        donationTotal += parseInt(amount);
+        document.getElementById("donationTotal").innerText = donationTotal;
+        msg.innerText = 🎉 Thank you for donating ₹${amount}!;
+        msg.style.display = "block";
+        document.getElementById("donateAmount").value = '';
+      } else {
+        alert("Please enter a valid donation amount.");
+      }
+    }
+
+    function approveAlumni(name, batch) {
+      alert(${name} approved!);
+      const pendingList = document.getElementById("pendingList");
+      const alumniTable = document.getElementById("alumniTable");
+      const newRow = alumniTable.insertRow(-1);
+      newRow.innerHTML = <td>${name}</td><td>${batch}</td><td>-</td><td>-</td>;
+      pendingList.querySelectorAll("li").forEach(li => {
+        if (li.textContent.includes(name)) li.remove();
+      });
+    }
+
+    // Modal Logic
+    let formType = "";
+    function openForm(type) {
+      formType = type;
+      document.getElementById("popupName").value = "";
+      document.getElementById("popupEmail").value = "";
+      document.getElementById("formTitle").innerText = type === 'job' ? "Apply for Job" : "Request Mentorship";
+      document.getElementById("popupForm").style.display = "flex";
+    }
+    function submitForm() {
+      const name = document.getElementById("popupName").value.trim();
+      const email = document.getElementById("popupEmail").value.trim();
+      if (name && email) {
+        alert(${formType === 'job' ? 'Applied' : 'Requested'} successfully as ${name}!);
+        document.getElementById("popupForm").style.display = "none";
+      } else {
+        alert("Please fill in both name and email.");
+      }
+    }
+    window.onclick = function(e) {
+      if (e.target.classList.contains("modal")) {
+        document.getElementById("popupForm").style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>

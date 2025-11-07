@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alumni Web Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background-color: #f0f0f0; display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 230px; background-color: #00264d; color: white;
+      padding: 20px; position: fixed; height: 100%;
+    }
+    .sidebar h2 { font-size: 22px; margin-bottom: 20px; }
+    .sidebar a {
+      display: block; color: white; text-decoration: none;
+      margin: 12px 0; padding: 10px; border-radius: 6px; transition: background 0.3s;
+    }
+    .sidebar a:hover { background-color: #004080; }
+    .main { margin-left: 230px; padding: 30px; width: 100%; }
+    .page { display: none; }
+    .page.active { display: block; }
+    h2 { color: #004080; margin-bottom: 20px; }
+    .card {
+      background: white; padding: 20px; margin-bottom: 20px;
+      border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button, select, textarea {
+      width: 100%; padding: 10px; margin: 10px 0;
+      border-radius: 6px; border: 1px solid #ccc;
+    }
+    button {
+      background-color: #004080; color: white; border: none;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0066cc; }
+    .green-btn { background-color: #28a745 !important; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; }
+    .tag { background: #e0e0e0; padding: 2px 6px; border-radius: 4px; margin-right: 5px; display: inline-block; }
+    .welcome-message {
+      background-color: #d4edda; color: #155724;
+      padding: 10px; border: 1px solid #c3e6cb;
+      margin-bottom: 20px; border-radius: 5px; display: none;
+    }
+    .modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: white; padding: 20px; border-radius: 8px; width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>🎓 Alumni Portal</h2>
+    <a href="#" data-page="home">🏠 Home</a>
+    <a href="#" data-page="login">🔐 Login/Register</a>
+    <a href="#" data-page="directory">📒 Directory</a>
+    <a href="#" data-page="events">🎉 Events</a>
+    <a href="#" data-page="mentorship">🤝 Mentorship</a>
+    <a href="#" data-page="jobs">💼 Jobs</a>
+    <a href="#" data-page="donation">💰 Donation</a>
+    <a href="#" data-page="admin">🧑‍💼 Admin</a>
+  </div>
+
+  <div class="main">
+    <!-- Home Page -->
+    <div id="home" class="page active">
+      <h2>Home Dashboard</h2>
+      <div class="card">Total Alumni: 1250 | Events: 15 | Active Mentors: 34</div>
+      <div class="card">[Pie Chart Placeholder: Alumni by Location]</div>
+      <div class="card">
+        <h3>Recent News</h3>
+        <ul>
+          <li>🎓 Alumni Reunion 2025 Announced!</li>
+          <li>📢 New Mentorship Program Launched</li>
+          <li>🏆 10 Alumni Promoted to Leadership Roles</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+      <h2>Login / Register</h2>
+      <div id="welcomeBox" class="welcome-message"></div>
+      <div class="card">
+        <input type="text" id="loginName" placeholder="Enter your name">
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+        <input type="password" id="loginPass" placeholder="Enter your password">
+        <button class="green-btn" onclick="loginUser()">Login</button>
+        <p>New user? <button onclick="document.getElementById('registerForm').style.display='block';">Register</button></p>
+      </div>
+      <div class="card" id="registerForm" style="display: none;">
+        <h3>Register</h3>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Batch (e.g., 2023)">
+        <button onclick="alert('Registered Successfully!')">Submit</button>
+      </div>
+    </div>
+
+    <!-- Directory Page -->
+    <div id="directory" class="page">
+      <h2>Alumni Directory</h2>
+      <div class="card">
+        <input onkeyup="filterDirectory(this.value)" placeholder="Search alumni by name, batch, or company...">
+        <table id="alumniTable">
+          <tr><th>Name</th><th>Batch</th><th>Company</th><th>Location</th></tr>
+          <tr><td>Aarav Patel</td><td>2014</td><td>Infosys</td><td>Chennai</td></tr>
+          <tr><td>Nisha Reddy</td><td>2018</td><td>Google</td><td>Hyderabad</td></tr>
+          <tr><td>Karthik Iyer</td><td>2020</td><td>Amazon</td><td>Bangalore</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Events Page -->
+    <div id="events" class="page">
+      <h2>Events</h2>
+      <div class="card">
+        <h3>Upcoming Events</h3>
+        <ul>
+          <li>🏁 Hackathon 2025 - March 15 <button onclick="alert('You have RSVP’d for Hackathon 2025!')">RSVP</button></li>
+          <li>📢 Alumni Meet - April 10 <button onclick="alert('You have RSVP’d for Alumni Meet!')">RSVP</button></li>
+        </ul>
+        <h3 style="margin-top:20px">Past Events</h3>
+        <ul>
+          <li>🌐 Webinar on AI - January 2025</li>
+          <li>🎓 Alumni Night - December 2024</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mentorship Page -->
+    <div id="mentorship" class="page">
+      <h2>Mentorship Zone</h2>
+      <div class="card">
+        <p><strong>Dr. Kavitha</strong><br>AI Specialist<br><button onclick="openMentorForm('Dr. Kavitha')">Request Mentorship</button></p>
+        <p><strong>Mr. Arun</strong><br>Cloud Engineer<br><button onclick="openMentorForm('Mr. Arun')">Request Mentorship</button></p>
+      </div>
+    </div>
+
+    <!-- Jobs Page -->
+    <div id="jobs" class="page">
+      <h2>Jobs & Internships</h2>
+      <div class="card">
+        <p><strong>Software Intern</strong> at TCS<br>Location: Remote<br><button onclick="openInternForm('Software Intern at TCS')">Apply</button></p>
+        <p><strong>Web Developer</strong> at Zoho<br>Location: Chennai<br><button onclick="openInternForm('Web Developer at Zoho')">Apply</button></p>
+      </div>
+    </div>
+
+    <!-- Donation Page -->
+    <div id="donation" class="page">
+      <h2>Donation Campaign</h2>
+      <div class="card">
+        <p>Support the new Library Renovation Campaign</p>
+        <input type="number" id="donateAmount" placeholder="Enter amount in ₹">
+        <button onclick="donate()">Donate</button>
+        <div id="donateMessage" class="welcome-message"></div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin" class="page">
+      <h2>Admin Dashboard</h2>
+      <div class="card">
+        <h3>Quick Stats</h3>
+        <p>Total Users: 1342 | Pending Approvals: 6 | Donations: ₹2,45,000</p>
+      </div>
+      <div class="card">
+        <h3>Pending Approvals</h3>
+        <ul>
+          <li>👤 Rina Mehta - Batch 2017 <button onclick="alert('✅ Rina Mehta has been approved!')">Approve</button></li>
+          <li>👤 Anil Kumar - Batch 2019 <button onclick="alert('✅ Anil Kumar has been approved!')">Approve</button></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>System Action</h3>
+        <button onclick="alert('✅ System updated successfully!')">Update System</button>
+      </div>
+    </div>
+
+    <!-- Mentor Modal -->
+    <div id="mentorModal" class="modal">
+      <div class="modal-content">
+        <h3>Request Mentorship with <span id="mentorName"></span></h3>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea placeholder="Why do you want mentorship?"></textarea>
+        <button onclick="submitMentorForm()">Submit</button>
+        <button onclick="closeMentorForm()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Internship Modal -->
+    <div id="internModal" class="modal">
+      <div class="modal-content">
+        <h3>Apply for <span id="internRole"></span></h3>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea placeholder="Why are you suitable for this role?"></textarea>
+        <button onclick="submitInternForm()">Submit</button>
+        <button onclick="closeInternForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.sidebar a').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const page = this.getAttribute('data-page');
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(page).classList.add('active');
+      });
+    });
+
+    function loginUser() {
+      const name = document.getElementById("loginName").value;
+      const email = document.getElementById("loginEmail").value;
+      const pass = document.getElementById("loginPass").value;
+      if (name && email && pass) {
+        const msg = document.getElementById("welcomeBox");
+        msg.innerText = `✅ Welcome, ${name}! You are successfully logged in.`;
+        msg.style.display = "block";
+        setTimeout(() => {
+          document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+          document.getElementById("home").classList.add("active");
+        }, 1500);
+      } else {
+        alert("Please fill in all fields.");
+      }
+    }
+
+    function filterDirectory(term) {
+      const rows = document.querySelectorAll("#alumniTable tr");
+      const search = term.toLowerCase();
+      rows.forEach((row, index) => {
+        if (index === 0) return;
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(search) ? '' : 'none';
+      });
+    }
+
+    function openMentorForm(name) {
+      document.getElementById("mentorModal").style.display = "flex";
+      document.getElementById("mentorName").innerText = name;
+    }
+
+    function closeMentorForm() {
+      document.getElementById("mentorModal").style.display = "none";
+    }
+
+    function submitMentorForm() {
+      alert("Your mentorship request has been submitted successfully!");
+      closeMentorForm();
+    }
+
+    function openInternForm(role) {
+      document.getElementById("internModal").style.display = "flex";
+      document.getElementById("internRole").innerText = role;
+    }
+
+    function closeInternForm() {
+      document.getElementById("internModal").style.display = "none";
+    }
+
+    function submitInternForm() {
+      alert("Internship application submitted successfully!");
+      closeInternForm();
+    }
+
+    function donate() {
+      const amount = document.getElementById("donateAmount").value;
+      const message = document.getElementById("donateMessage");
+      if (amount) {
+        message.innerText = `🎉 Thank you for donating ₹${amount}! A receipt will be emailed to you.`;
+        message.style.display = "block";
+      } else {
+        alert("Please enter an amount.");
+      }
+    }
+  </script>
+</body>
+</html>
